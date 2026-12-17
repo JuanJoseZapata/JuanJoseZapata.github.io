@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nombre Placeholder &amp; Nombre Placeholder — Invitación de Boda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2c2a26;
+    --muted: #7c7468;
+    --sage: #8a9a7b;
+    --blush: #c9a9a0;
+    --cream: #f7f3ec;
+    --paper: #fffdf9;
+    --gold: #b89b5e;
+    --line: #d9d0c2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 90px 0;
+    text-align: center;
+  }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, rgba(201,169,160,0.18), transparent 60%),
+      radial-gradient(900px 500px at 50% 110%, rgba(138,154,123,0.18), transparent 60%),
+      var(--cream);
+    position: relative;
+  }
+
+  .hero .mono {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 12vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+  }
+
+  .hero .amp {
+    display: block;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: var(--gold);
+    font-style: italic;
+    margin: 6px 0;
+  }
+
+  .hero .date {
+    margin-top: 34px;
+    font-size: 1.05rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .hero .place {
+    margin-top: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ---------- CARD BLOCKS ---------- */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 54px 40px;
+    box-shadow: 0 20px 50px -30px rgba(60,50,40,0.25);
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .divider::before { left: -10px; }
+  .divider::after { right: -10px; }
+
+  .lead { color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .unit {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    min-width: 84px;
+    padding: 18px 10px;
+  }
+  .unit .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .unit .lbl {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ---------- SCHEDULE ---------- */
+  .timeline { max-width: 460px; margin: 34px auto 0; text-align: left; }
+  .row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .row:last-child { border-bottom: none; }
+  .row .time { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--gold); }
+  .row .what strong { display: block; font-weight: 500; }
+  .row .what span { font-size: 0.85rem; color: var(--muted); }
+
+  /* ---------- DRESS CODE ---------- */
+  .palette {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .swatch { text-align: center; }
+  .swatch .dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 3px var(--paper);
+  }
+  .swatch span {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- MAP ---------- */
+  .map-frame {
+    margin-top: 30px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -30px rgba(60,50,40,0.25);
+  }
+  .map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    filter: saturate(0.9) contrast(0.98);
+  }
+  .map-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 3px;
+  }
+  .map-link:hover { opacity: 0.75; }
+
+  /* ---------- RSVP ---------- */
+  .rsvp form {
+    max-width: 440px;
+    margin: 30px auto 0;
+    display: grid;
+    gap: 14px;
+    text-align: left;
+  }
+  .rsvp label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .rsvp input, .rsvp select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .rsvp input:focus, .rsvp select:focus { outline: none; border-color: var(--gold); }
+
+  .btn {
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background .25s ease;
+  }
+  .btn:hover { background: #43403a; }
+
+  footer {
+    padding: 60px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+  }
+  footer .names { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--ink); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <header class="hero">
+    <p class="mono">Junto a sus familias</p>
+    <h1>
+      María Paula
+      <span class="amp">&amp;</span>
+      Juan José
+    </h1>
+    <p class="date">Viernes · 28 de mayo de 2027</p>
+    <p class="place">Hacienda La Victoria · Subachoque, Colombia</p>
+    <div class="scroll-hint">Desliza</div>
+  </header>
+
+  <!-- INVITACIÓN -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Están invitados</p>
+      <div class="card">
+        <p class="lead">
+          Aquí va el texto de la invitación. Una frase cálida y breve invitando a
+          los invitados a celebrar este día tan especial. Edita este texto para
+          que sea tuyo.
+        </p>
+        <div class="divider"></div>
+        <p class="lead">
+          Segunda línea de ejemplo — quizá la hora de la ceremonia o una breve nota
+          sobre la recepción que sigue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUENTA ATRÁS -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <p class="eyebrow">Cuenta atrás</p>
+      <div class="countdown" id="countdown">
+        <div class="unit"><div class="num" data-days>--</div><div class="lbl">Días</div></div>
+        <div class="unit"><div class="num" data-hours>--</div><div class="lbl">Horas</div></div>
+        <div class="unit"><div class="num" data-mins>--</div><div class="lbl">Minutos</div></div>
+        <div class="unit"><div class="num" data-secs>--</div><div class="lbl">Segundos</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMA -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <p class="eyebrow">El día</p>
+      <h2 style="font-size:2.4rem;">Programa del día</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="row">
+          <div class="time">00:00</div>
+          <div class="what"><strong>Evento placeholder</strong><span>Lugar y nota placeholder</span></div>
+        </div>
+        <div class="row">
+          <div class="time">00:00</div>
+          <div class="what"><strong>Evento placeholder</strong><span>Lugar y nota placeholder</span></div>
+        </div>
+        <div class="row">
+          <div class="time">00:00</div>
+          <div class="what"><strong>Evento placeholder</strong><span>Lugar y nota placeholder</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓDIGO DE VESTIMENTA -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <p class="eyebrow">Detalles</p>
+      <h2 style="font-size:2.4rem;">Código de vestimenta</h2>
+      <div class="divider"></div>
+      <div class="card">
+        <p class="lead">
+          Placeholder — descripción del estilo de vestimenta (por ejemplo, elegante,
+          cóctel o de jardín). Indica aquí cualquier indicación especial para los invitados.
+        </p>
+        <div class="divider"></div>
+        <p class="lead" style="margin-bottom:6px;">Placeholder — paleta de colores sugerida</p>
+        <div class="palette">
+          <div class="swatch"><div class="dot" style="background: var(--sage);"></div><span>Placeholder</span></div>
+          <div class="swatch"><div class="dot" style="background: var(--blush);"></div><span>Placeholder</span></div>
+          <div class="swatch"><div class="dot" style="background: var(--gold);"></div><span>Placeholder</span></div>
+          <div class="swatch"><div class="dot" style="background: var(--cream);"></div><span>Placeholder</span></div>
+          <div class="swatch"><div class="dot" style="background: var(--ink);"></div><span>Placeholder</span></div>
+        </div>
+        <div class="divider"></div>
+        <p class="lead">
+          Placeholder — nota sobre el terreno o el lugar (p. ej., césped, suelo
+          irregular, advised heels).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN / MAPA -->
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <p class="eyebrow">Ubicación</p>
+      <h2 style="font-size:2.4rem;">Cómo llegar</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Hacienda La Victoria<br>
+        Vía Subachoque, Subachoque, Cundinamarca, Colombia
+      </p>
+      <!-- Mapa de OpenStreetMap (no requiere clave de API).
+           Reemplaza las coordenadas del iframe por las del lugar real. -->
+      <div class="map-frame">
+        <iframe
+          title="Mapa de la ubicación"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-74.35855283138973%2C4.7382739228852175%2C-73.99428738949518%2C5.042034426111487&amp;layer=mapnik&amp;marker=4.899452877388969%2C-74.18281358824207">
+        </iframe>
+      </div>
+      <a class="map-link" href="https://www.openstreetmap.org/directions?to=4.899452877388969,-74.18281358824207" target="_blank" rel="noopener">
+        Cómo llegar
+      </a>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="section rsvp" style="padding-top:0;">
+    <div class="wrap">
+      <p class="eyebrow">Confirmación de asistencia</p>
+      <h2 style="font-size:2.4rem;">RSVP</h2>
+      <div class="divider"></div>
+      <form onsubmit="event.preventDefault(); alert('Placeholder — conecta este formulario a tu backend o a un servicio.');">
+        <div>
+          <label for="name">Nombre completo</label>
+          <input id="name" type="text" placeholder="Nombre Placeholder">
+        </div>
+        <div>
+          <label for="attending">¿Asistirás?</label>
+          <select id="attending">
+            <option>Placeholder — Con mucho gusto asistiré</option>
+            <option>Placeholder — Lamentablemente no podré asistir</option>
+          </select>
+        </div>
+        <div>
+          <label for="guests">Número de invitados</label>
+          <input id="guests" type="number" min="1" value="1">
+        </div>
+        <button class="btn" type="submit">Enviar respuesta</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="names">María Paula &amp; Juan José</div>
+    <div>28 de mayo de 2027 · Hacienda La Victoria</div>
+  </footer>
+
+  <script>
+    // ---- Cuenta atrás (fecha objetivo placeholder) ----
+    const target = new Date("2027-05-28T16:00:00"); // fecha y hora placeholder de la boda
+    const el = {
+      days:  document.querySelector('[data-days]'),
+      hours: document.querySelector('[data-hours]'),
+      mins:  document.querySelector('[data-mins]'),
+      secs:  document.querySelector('[data-secs]'),
+    };
+    function tick() {
+      const diff = target - new Date();
+      if (diff <= 0) {
+        el.days.textContent = "0";
+        el.hours.textContent = el.mins.textContent = el.secs.textContent = "0";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.days.textContent = d;
+      el.hours.textContent = String(h).padStart(2, "0");
+      el.mins.textContent = String(m).padStart(2, "0");
+      el.secs.textContent = String(s).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+
+</body>
+</html>
