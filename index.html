@@ -241,29 +241,18 @@
   .map-link:hover { opacity: 0.75; }
 
   /* ---------- RSVP ---------- */
-  .rsvp form {
-    max-width: 440px;
-    margin: 30px auto 0;
-    display: grid;
-    gap: 14px;
-    text-align: left;
+  .rsvp .btn-row { margin-top: 30px; }
+  .rsvp .deadline {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
-  .rsvp label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-  .rsvp input, .rsvp select {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--cream);
-    font-family: 'Jost', sans-serif;
-    font-size: 0.95rem;
-    color: var(--ink);
-  }
-  .rsvp input:focus, .rsvp select:focus { outline: none; border-color: var(--gold); }
 
   .btn {
-    margin-top: 8px;
-    padding: 14px;
+    display: inline-block;
+    padding: 15px 36px;
     border: none;
     border-radius: 4px;
     background: var(--ink);
@@ -272,6 +261,7 @@
     letter-spacing: 0.24em;
     text-transform: uppercase;
     font-size: 0.78rem;
+    text-decoration: none;
     cursor: pointer;
     transition: background .25s ease;
   }
@@ -411,30 +401,25 @@
     </div>
   </section>
 
-  <!-- RSVP -->
+  <!-- RSVP (Google Forms) -->
   <section class="section rsvp" style="padding-top:0;">
     <div class="wrap">
       <p class="eyebrow">Confirmación de asistencia</p>
       <h2 style="font-size:2.4rem;">RSVP</h2>
       <div class="divider"></div>
-      <form onsubmit="event.preventDefault(); alert('Placeholder — conecta este formulario a tu backend o a un servicio.');">
-        <div>
-          <label for="name">Nombre completo</label>
-          <input id="name" type="text" placeholder="Nombre Placeholder">
-        </div>
-        <div>
-          <label for="attending">¿Asistirás?</label>
-          <select id="attending">
-            <option>Placeholder — Con mucho gusto asistiré</option>
-            <option>Placeholder — Lamentablemente no podré asistir</option>
-          </select>
-        </div>
-        <div>
-          <label for="guests">Número de invitados</label>
-          <input id="guests" type="number" min="1" value="1">
-        </div>
-        <button class="btn" type="submit">Enviar respuesta</button>
-      </form>
+      <p class="lead">
+        Placeholder — por ejemplo: «Le rogamos que confirme su asistencia
+        completando el siguiente formulario.»
+      </p>
+      <!-- ⚠️ PLACEHOLDER: sustituye la URL del enlace por la de tu Google Form.
+           Cómo obtenerla: crea el formulario en forms.google.com → botón
+           «Enviar» → icono de enlace «<>» → copiar el enlace (ej. https://forms.gle/xxxx). -->
+      <div class="btn-row">
+        <a class="btn" href="https://forms.gle/PLACEHOLDER" target="_blank" rel="noopener">
+          Confirmar asistencia
+        </a>
+      </div>
+      <p class="deadline">Placeholder — fecha límite: 00 de mes de 2027</p>
     </div>
   </section>
 
